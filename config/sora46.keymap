@@ -17,6 +17,28 @@
 #define SYS  2
 
 / {
+    /*
+     * Bootloader combos (the right board's reset switch SW24 does not work:
+     * via 17 lost contact with the XIAO's RST pad, and the XIAO's own RST button
+     * is hidden under the bottom plate once the case is closed).
+     * Hold all three keys of one half to put THAT half into bootloader mode.
+     *   right: Y + P + Esc   (positions 5, 9, 41)
+     *   left:  T + Q + Ctrl  (positions 4, 0, 32)
+     */
+    combos {
+        compatible = "zmk,combos";
+        combo_boot_right {
+            timeout-ms = <200>;
+            key-positions = <5 9 41>;
+            bindings = <&bootloader>;
+        };
+        combo_boot_left {
+            timeout-ms = <200>;
+            key-positions = <4 0 32>;
+            bindings = <&bootloader>;
+        };
+    };
+
     keymap {
         compatible = "zmk,keymap";
 
