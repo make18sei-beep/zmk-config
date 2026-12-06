@@ -181,5 +181,22 @@ RC(3,0) RC(3,1) RC(3,2) RC(3,3) RC(3,4)                  RC(3,10) RC(3,9) RC(3,8
          * input processor) so two-finger scroll uses the same axes. Needs the own
          * driver fork, which applies the setup inside the RDY window. */
         switch-xy;
+
+        /* Gestures (2026-12-06): taps, hold and the extra gestures are sent as gesture
+         * codes and turned into keys/clicks by the sora46,tp-gestures processors in
+         * sora46_right.overlay (changeable from keymap-web). Families at boot: three
+         * fingers, corners, edges, pinch (0x0f). */
+        gesture-events;
+        gesture-families = <15>;
+    };
+};
+
+/ {
+    behaviors {
+        /* Used by the right half to send the left pad's settings (keymap-web). */
+        tpcfg: tpcfg {
+            compatible = "sora46,behavior-tp-config";
+            #binding-cells = <2>;
+        };
     };
 };

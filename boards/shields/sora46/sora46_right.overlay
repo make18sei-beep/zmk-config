@@ -2,6 +2,8 @@
 #include <dt-bindings/zmk/keys.h>
 #include <zephyr/dt-bindings/input/input-event-codes.h>
 #include <dt-bindings/zmk/runtime_input_processor.h>
+#include <dt-bindings/zmk/pointing.h>
+#include <dt-bindings/sora46/tp_gestures.h>
 
 /* Right = central. Same pins as the left; the matrix columns come after the left's 6. */
 &default_transform {
@@ -56,13 +58,47 @@
     };
 };
 
-/* Right trackpad = mouse cursor. */
+/*
+ * Gestures -> keys (keymap-web can change every one of these live; changes saved
+ * from the page win over the values here). Gesture ids: dt-bindings/sora46/tp_gestures.h
+ * in the driver fork. Defaults: tap = left click, two-finger tap = right click,
+ * press-and-hold = drag (left button held), three-finger tap = middle click.
+ */
+/ {
+    tpg_right: tpg_right {
+        compatible = "sora46,tp-gestures";
+        #input-processor-cells = <0>;
+        pad = <0>;
+        label = "right";
+        codes = <TPG_TAP1 TPG_TAP2 TPG_HOLD1 TPG_TAP3>;
+        bindings = <&mkp LCLK>, <&mkp RCLK>, <&mkp LCLK>, <&mkp MCLK>;
+    };
+
+    /* The left pad's chip settings live here (sent to the left half when it connects). */
+    tpg_left: tpg_left {
+        compatible = "sora46,tp-gestures";
+        #input-processor-cells = <0>;
+        pad = <1>;
+        label = "left";
+        codes = <TPG_TAP1 TPG_TAP2 TPG_HOLD1 TPG_TAP3>;
+        bindings = <&mkp LCLK>, <&mkp RCLK>, <&mkp LCLK>, <&mkp MCLK>;
+        one-finger-tap;
+        two-finger-tap;
+        press-and-hold;
+        press-and-hold-time = <250>;
+        scroll;
+        natural-scroll-y;
+        gesture-families = <15>;
+    };
+};
+
+/* Right trackpad = mouse cursor. Gestures first, then the runtime processor. */
 &right_tp_listener {
     status = "okay";
-    input-processors = <&rip_right>;
+    input-processors = <&tpg_right>, <&rip_right>;
 };
 
 /* Left trackpad (forwarded from the left half): replaces the fixed processors in sora46.dtsi. */
 &left_tp_listener {
-    input-processors = <&rip_left>;
+    input-processors = <&tpg_left>, <&rip_left>;
 };

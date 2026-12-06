@@ -28,8 +28,9 @@ manifest:
       revision: 85ee4124630627fdf242711b4269bf2fba510922  # zmk-v0.3 = cormoran main 2026-12-06 + Zephyr 3.5 fixes
     # TPS43 (Azoteq IQS572) driver. Own fork of AYM1607's driver: retries the
     # device setup inside the RDY window (NRST is tied to 3V3, no reset GPIO).
+    # Branch gestures: + gesture engine, gesture -> key mapper, keymap-web RPC.
     - name: zmk-driver-azoteq-iqs5xx
       remote: make18sei-beep
-      revision: main
+      revision: gestures
   self:
     path: config

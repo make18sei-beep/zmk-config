@@ -7,7 +7,7 @@ include:
   - board: seeeduino_xiao_ble
     shield: sora46_right
     snippet: studio-rpc-usb-uart
-    cmake-args: -DCONFIG_ZMK_STUDIO=y -DCONFIG_ZMK_RUNTIME_INPUT_PROCESSOR_STUDIO_RPC=y
+    cmake-args: -DCONFIG_ZMK_STUDIO=y -DCONFIG_ZMK_RUNTIME_INPUT_PROCESSOR_STUDIO_RPC=y -DCONFIG_SORA46_TP_STUDIO_RPC=y
   - board: seeeduino_xiao_ble
     shield: sora46_left
   - board: seeeduino_xiao_ble
