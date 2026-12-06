@@ -11,3 +11,8 @@ include:
     shield: sora46_left
   - board: seeeduino_xiao_ble
     shield: settings_reset
+  # Debug: right half with USB logging (read the log on the PC's COM port).
+  - board: seeeduino_xiao_ble
+    shield: sora46_right
+    snippet: zmk-usb-logging
+    artifact-name: sora46_right_log
