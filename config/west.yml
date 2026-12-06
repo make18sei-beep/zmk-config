@@ -20,10 +20,11 @@ manifest:
     - name: zmk-module-runtime-input-processor
       remote: cormoran
       revision: decf628d7ce5ed95b520c650824c28ea9de649c1  # main 2026-12-06
-    # Settings storage used by the module above.
+    # Settings storage used by the module above. Own fork (branch zmk-v0.3):
+    # cormoran's main uses "configdefault", which ZMK v0.3's Zephyr 3.5 cannot parse.
     - name: zmk-feature-custom-settings
-      remote: cormoran
-      revision: c6a7fef3a3be3d3ace5de9a4b0628c6418cd1f3f  # main 2026-12-06
+      remote: make18sei-beep
+      revision: 88c60576135011751722883de19d2ed37dd6a0e4  # zmk-v0.3 = cormoran main 2026-12-06 + fix
     # TPS43 (Azoteq IQS572) driver. Own fork of AYM1607's driver: retries the
     # device setup inside the RDY window (NRST is tied to 3V3, no reset GPIO).
     - name: zmk-driver-azoteq-iqs5xx
