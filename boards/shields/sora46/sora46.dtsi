@@ -18,6 +18,7 @@
 #include <dt-bindings/zmk/matrix_transform.h>
 #include <physical_layouts.dtsi>
 #include <input/processors.dtsi>
+#include <dt-bindings/zmk/input_transform.h>
 
 / {
     chosen {
@@ -141,7 +142,8 @@ RC(3,0) RC(3,1) RC(3,2) RC(3,3) RC(3,4)                  RC(3,10) RC(3,9) RC(3,8
     left_tp_listener: left_tp_listener {
         compatible = "zmk,input-listener";
         device = <&left_tp_split>;
-        input-processors = <&zip_xy_to_scroll_mapper>, <&zip_scroll_scaler 1 16>;
+        /* Y inverted before mapping to scroll: Seiya's preferred direction (2026-12-06). */
+        input-processors = <&zip_xy_transform INPUT_TRANSFORM_Y_INVERT>, <&zip_xy_to_scroll_mapper>, <&zip_scroll_scaler 1 16>;
     };
 
     right_tp_listener: right_tp_listener {
