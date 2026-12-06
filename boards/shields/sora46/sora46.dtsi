@@ -18,7 +18,6 @@
 #include <dt-bindings/zmk/matrix_transform.h>
 #include <physical_layouts.dtsi>
 #include <input/processors.dtsi>
-#include <dt-bindings/zmk/input_transform.h>
 
 / {
     chosen {
@@ -142,15 +141,13 @@ RC(3,0) RC(3,1) RC(3,2) RC(3,3) RC(3,4)                  RC(3,10) RC(3,9) RC(3,8
     left_tp_listener: left_tp_listener {
         compatible = "zmk,input-listener";
         device = <&left_tp_split>;
-        input-processors = <&zip_xy_transform INPUT_TRANSFORM_XY_SWAP>, <&zip_xy_to_scroll_mapper>, <&zip_scroll_scaler 1 16>;
+        input-processors = <&zip_xy_to_scroll_mapper>, <&zip_scroll_scaler 1 16>;
     };
 
     right_tp_listener: right_tp_listener {
         compatible = "zmk,input-listener";
         status = "disabled";
         device = <&tps43>;
-        /* Without the swap: finger right -> cursor down, finger up -> cursor left (2026-12-06). */
-        input-processors = <&zip_xy_transform INPUT_TRANSFORM_XY_SWAP>;
     };
 };
 
@@ -175,9 +172,10 @@ RC(3,0) RC(3,1) RC(3,2) RC(3,3) RC(3,4)                  RC(3,10) RC(3,9) RC(3,8
         bottom-beta = <5>;
         stationary-threshold = <5>;
 
-        /* Axis direction: NOT set here. The driver's register setup fails at boot
-         * (the TPS43 NACKs outside its RDY window and there is no reset GPIO), so
-         * switch-xy here has no effect. The X/Y swap is done by the input
-         * processors in the trackpad listeners (zip_xy_transform) instead. */
+        /* Axis direction (2026-12-06, right half): without switch-xy, finger right ->
+         * cursor down and finger up -> cursor left. Done in the chip (not with a ZMK
+         * input processor) so two-finger scroll uses the same axes. Needs the own
+         * driver fork, which applies the setup inside the RDY window. */
+        switch-xy;
     };
 };
