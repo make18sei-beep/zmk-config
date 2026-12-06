@@ -1,0 +1,17 @@
+/*
+ * Sora46: keymap-web で作った設定（コンボ・マクロ・タップダンス・長押しの判定時間）。
+ * このファイルは keymap-web の「書き出し」で作り直す。手で直すと次の書き出しで消える。
+ * config/sora46.keymap から #include される。
+ */
+
+&mt {
+    tapping-term-ms = <200>;
+    flavor = "hold-preferred";
+};
+
+&lt {
+    tapping-term-ms = <200>;
+    flavor = "tap-preferred";
+};
+
+/* keymap-web-data: {"version":1,"mt":{"tappingTerm":200,"quickTap":0,"priorIdle":0,"flavor":"hold-preferred"},"lt":{"tappingTerm":200,"quickTap":0,"priorIdle":0,"flavor":"tap-preferred"},"combos":[],"macros":[],"tapDances":[]} */
