@@ -6,10 +6,24 @@ manifest:
       url-base: https://github.com/zmkfirmware
     - name: make18sei-beep
       url-base: https://github.com/make18sei-beep
+    - name: cormoran
+      url-base: https://github.com/cormoran
   projects:
+    # ZMK v0.3 + cormoran's custom Studio RPC (unofficial). Needed so the
+    # keymap-web page can change trackpad settings live. To go back to the
+    # official ZMK, see the tag official-zmk-v0.3.
     - name: zmk
-      remote: zmkfirmware
+      remote: cormoran
+      revision: v0.3+custom-studio-protocol
       import: app/west.yml
+    # Trackpad speed / direction / inertia / auto-mouse layer, changeable at runtime.
+    - name: zmk-module-runtime-input-processor
+      remote: cormoran
+      revision: decf628d7ce5ed95b520c650824c28ea9de649c1  # main 2026-12-06
+    # Settings storage used by the module above.
+    - name: zmk-feature-custom-settings
+      remote: cormoran
+      revision: c6a7fef3a3be3d3ace5de9a4b0628c6418cd1f3f  # main 2026-12-06
     # TPS43 (Azoteq IQS572) driver. Own fork of AYM1607's driver: retries the
     # device setup inside the RDY window (NRST is tied to 3V3, no reset GPIO).
     - name: zmk-driver-azoteq-iqs5xx
