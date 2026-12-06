@@ -17,9 +17,10 @@ manifest:
       revision: v0.3+custom-studio-protocol
       import: app/west.yml
     # Trackpad speed / direction / inertia / auto-mouse layer, changeable at runtime.
+    # Own fork (branch zmk-v0.3): cormoran's main targets ZMK main's layer API.
     - name: zmk-module-runtime-input-processor
-      remote: cormoran
-      revision: decf628d7ce5ed95b520c650824c28ea9de649c1  # main 2026-12-06
+      remote: make18sei-beep
+      revision: 9c158f695f73e560ad225d24221b2e97d7d92a17  # zmk-v0.3 = cormoran main decf628 + v0.3 API fixes
     # Settings storage used by the module above. Own fork (branch zmk-v0.3):
     # cormoran's main uses "configdefault", which ZMK v0.3's Zephyr 3.5 cannot parse.
     - name: zmk-feature-custom-settings
