@@ -24,7 +24,7 @@ manifest:
     # cormoran's main uses "configdefault", which ZMK v0.3's Zephyr 3.5 cannot parse.
     - name: zmk-feature-custom-settings
       remote: make18sei-beep
-      revision: 88c60576135011751722883de19d2ed37dd6a0e4  # zmk-v0.3 = cormoran main 2026-12-06 + fix
+      revision: 85ee4124630627fdf242711b4269bf2fba510922  # zmk-v0.3 = cormoran main 2026-12-06 + Zephyr 3.5 fixes
     # TPS43 (Azoteq IQS572) driver. Own fork of AYM1607's driver: retries the
     # device setup inside the RDY window (NRST is tied to 3V3, no reset GPIO).
     - name: zmk-driver-azoteq-iqs5xx
