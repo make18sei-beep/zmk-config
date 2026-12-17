@@ -6,7 +6,9 @@
 
 &mt {
     tapping-term-ms = <200>;
-    flavor = "hold-preferred";
+    flavor = "balanced";
+    quick-tap-ms = <150>;
+    require-prior-idle-ms = <150>;
 };
 
 &lt {
@@ -14,4 +16,4 @@
     flavor = "tap-preferred";
 };
 
-/* keymap-web-data: {"version":1,"mt":{"tappingTerm":200,"quickTap":0,"priorIdle":0,"flavor":"hold-preferred"},"lt":{"tappingTerm":200,"quickTap":0,"priorIdle":0,"flavor":"tap-preferred"},"combos":[],"macros":[],"tapDances":[]} */
+/* keymap-web-data: {"version":1,"mt":{"tappingTerm":200,"quickTap":150,"priorIdle":150,"flavor":"balanced"},"lt":{"tappingTerm":200,"quickTap":0,"priorIdle":0,"flavor":"tap-preferred"},"combos":[],"macros":[],"tapDances":[]} */
