@@ -29,8 +29,9 @@ manifest:
     # TPS43 (Azoteq IQS572) driver. Own fork of AYM1607's driver: retries the
     # device setup inside the RDY window (NRST is tied to 3V3, no reset GPIO).
     # Branch gestures: + gesture engine, gesture -> key mapper, keymap-web RPC.
+    # Branch user-macros: gestures + macros made in keymap-web (&umac).
     - name: zmk-driver-azoteq-iqs5xx
       remote: make18sei-beep
-      revision: gestures
+      revision: user-macros
   self:
     path: config

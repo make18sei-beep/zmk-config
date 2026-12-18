@@ -92,6 +92,20 @@
     };
 };
 
+/*
+ * User macros: key sequences made in keymap-web (its "マクロ" tab) and stored in the
+ * keyboard, so adding or changing one needs no flashing. Bound as &umac 0 ... &umac 9.
+ */
+/ {
+    behaviors {
+        umac: umac {
+            compatible = "sora46,behavior-user-macro";
+            #binding-cells = <1>;
+            display-name = "User Macro";
+        };
+    };
+};
+
 /* Right trackpad = mouse cursor. Gestures first, then the runtime processor. */
 &right_tp_listener {
     status = "okay";
