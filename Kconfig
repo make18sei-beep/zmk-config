@@ -1,0 +1,4 @@
+config SORA46_LED_WAITING
+    bool "Keep blinking the LED while waiting for the connection"
+    default y
+    depends on RGBLED_WIDGET && ZMK_SPLIT_BLE
