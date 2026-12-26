@@ -200,3 +200,16 @@ RC(3,0) RC(3,1) RC(3,2) RC(3,3) RC(3,4)                  RC(3,10) RC(3,9) RC(3,8
         };
     };
 };
+
+/* The XIAO's own RGB LED, next to the USB connector (used by zmk-rgbled-widget). */
+/ {
+    aliases {
+        led-red = &led0;
+        led-green = &led1;
+        led-blue = &led2;
+    };
+
+    leds {
+        status = "okay";
+    };
+};
