@@ -32,7 +32,7 @@ manifest:
     # Branch user-macros: gestures + macros made in keymap-web (&umac).
     - name: zmk-driver-azoteq-iqs5xx
       remote: make18sei-beep
-      revision: user-macros
+      revision: cad6ecf69718f0b2ac1f2972182326a37d8b3d5c  # branch swipe1 = user-macros + one-finger swipes
     # Battery / connection status on the XIAO's own RGB LED.
     - name: zmk-rgbled-widget
       url: https://github.com/caksoylar/zmk-rgbled-widget
